@@ -4,14 +4,23 @@
 import numpy as np
 
 
+# =============================================================================
+# 显示器和窗口参数
+# =============================================================================
+
 MONITOR_NAME = "primary_monitor"
-MONITOR_WIDTH_CM = 59.6  # TODO: 显示器物理宽度，单位 cm
-MONITOR_DISTANCE_CM = 60  # TODO: 被试到屏幕距离，单位 cm
+MONITOR_WIDTH_CM = 59.6  # 待确认：显示器物理宽度，单位 cm
+MONITOR_DISTANCE_CM = 60  # 待确认：被试到屏幕距离，单位 cm
 DESIGN_WIN_SIZE = np.array([1920, 1080])
-WIN_SIZE = np.array([1920, 1080])  # TODO: 实际刺激窗口/屏幕分辨率
+WIN_SIZE = np.array([1920, 1080])  # 待确认：实际刺激窗口分辨率
 SCREEN_ID = 0
 FULL_SCREEN = False
-SCREEN_REFRESH_RATE = 120  # TODO: 必须和真实刷新率一致
+SCREEN_REFRESH_RATE = 120  # 待确认：必须与真实刷新率一致
+
+
+# =============================================================================
+# 实验时序参数
+# =============================================================================
 
 DISPLAY_TIME = 1.0
 INDEX_TIME = 0.5
@@ -21,17 +30,27 @@ RESPONSE_TIME = 0.8
 N_REPETITIONS = 1
 N_BLOCKS = 1
 
+
+# =============================================================================
+# 标签和通信参数
+# =============================================================================
+
 N_COMMANDS = 45
 N_CODES = 10
 STIM_LABELS = list(range(1, N_COMMANDS + 1))
 CODE_LABELS = list(range(1, N_CODES + 1))
 
-PORT_ADDR = None  # TODO: 如 "COM33"；无 trigger 盒设为 None
+PORT_ADDR = None  # 待确认：如 COM33；无 trigger 盒时设为 None
 DEVICE_TYPE = "NeuroScan"
 LSL_SOURCE_ID = "meta_online_worker"
 CANDIDATE_LSL_SOURCE_ID = "meta_candidate_targets"
 ONLINE_FEEDBACK_TIMEOUT = 10.0
 ONLINE_KEYBOARD_INPUT = False
+
+
+# =============================================================================
+# 视觉显示参数
+# =============================================================================
 
 BACKGROUND_COLOR = np.array([-1.0, -1.0, -1.0])
 MENU_BACKGROUND_COLOR = np.array([-1.0, -1.0, -1.0])
@@ -40,10 +59,20 @@ STIM_COLOR = [1, 1, 1]
 TEXT_COLOR = [1, 1, 1]
 STIM_OPACITY = 1.0
 
+
+# =============================================================================
+# SSVEP 编码参数
+# =============================================================================
+
 PURE_FREQS = 8.0 + 0.2 * np.arange(N_COMMANDS)
 PURE_PHASES = (0.35 * np.arange(N_COMMANDS)) % 2
 BASE_CODE_FREQS = 8.0 + 0.5 * np.arange(N_CODES)
 BASE_CODE_PHASES = (0.35 * np.arange(N_CODES)) % 2
+
+
+# =============================================================================
+# 默认键盘布局
+# =============================================================================
 
 LEFT_COMMANDS = ["Pause", "CN/EN", "Caps", "?", ".", ","]
 RIGHT_COMMANDS = ["Back", "Space", "Enter", "7", "8", "9"]
@@ -55,6 +84,11 @@ BOTTOM_ROWS = [
 
 
 def build_command_layout():
+    """生成默认 45 指令布局。
+
+    Returns:
+        tuple[list[str], numpy.ndarray]: 指令列表和中心坐标数组。
+    """
     commands = []
     positions = []
     side_y = [430, 320, 210, 100, -10, -120]

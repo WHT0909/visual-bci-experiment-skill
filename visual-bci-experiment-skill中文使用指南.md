@@ -12,6 +12,8 @@
 
 这个 skill 会要求程序遵循类似示例工程的组织方式：一个主刺激入口 `stim_showcase.py` 创建 MetaBCI `Experiment`，并通过 `experiment.register_paradigm(...)` 挂载多个刺激范式；离线解码使用 `python -m offline_decoder`；在线解码使用 `python -m online_decoder`；公共逻辑放入 `configs/`、`utils/`、`scripts/` 等模块。
 
+重要：触发 skill 后，第一步必须是和用户对话确认参数，而不是直接写设计或代码。即使用户提供了配置文件，Codex 也必须先把关键参数复述出来，请用户确认或修正。
+
 ## 使用前需要提供什么
 
 正式生成程序前，请先通过对话或配置文件提供以下信息。可以一次性给出，也可以先给已知部分，未知项标注为“待定”。如果无法提供部分非关键参数，可以使用默认值；但放大器协议、通道顺序、trigger 规则等硬件相关信息必须确认。
@@ -73,7 +75,7 @@
 
 ### 6. 解码算法和训练参数
 
-- 使用的解码算法，例如 `FBTRCA`、`FBTDCA`、`FBCCA`、`CCA`、`TRCA`、`TDCA`，或自定义算法。
+- 使用的解码算法，例如 `FBTRCA`、`FBTDCA`、`FBCCA`、CCA、TRCA、TDCA，或自定义算法。
 - 离线训练数据路径和 run 编号。
 - 训练使用的 EEG 通道。
 - epoch 截取时间窗，例如 `[0.14, 2.14]`。
@@ -99,17 +101,25 @@
 当前仓库提供了一套可直接填写的模板，位于：
 
 ```text
-templates/visual_bci_params/
+assets/visual_bci_params/
 ```
 
 包含：
 
+- `intake_template.md`：用于第一轮对话确认的参数清单。
 - `stim_config_template.py`：刺激端、显示器、时序、编码、LSL、trigger 参数。
 - `layout_config_template.py`：指令文字、位置、编码索引、区域定义。
 - `offline_decoder_config_template.py`：离线 BDF、通道、epoch、算法、滤波器组、模型保存参数。
 - `online_decoder_config_template.py`：在线模型、TCP 数据源、LSL、mock decode、worker 参数。
 
-使用方式：复制这些模板到新项目的 `configs/` 目录，去掉 `_template` 后缀，再填入真实参数。
+推荐流程是先填写 `intake_template.md`，或直接在对话中回答同样的问题。Codex 必须先复述并确认参数，确认后才能创建项目、写刺激界面和写解码器。
+
+## 生成物写作规范
+
+- 所有新生成的 `README` 文件必须使用中文。
+- 所有新生成的 Python 注释和 docstring 必须使用中文。
+- Python docstring 需要采用 Google 风格，函数和类都要写清楚 `Args`、`Returns` 等字段。
+- 如果模板或脚手架里已有英文说明，也要在正式生成代码时改成中文。
 
 ## 推荐提供方式
 

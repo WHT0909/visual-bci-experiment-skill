@@ -1,0 +1,33 @@
+# Python 缓存与本地环境
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 示例工程、实验数据和本地运行产物
+自动分区范式_10指令_微信打字_在线+离线/
+MetaBCI/
+data/
+models/
+run_log/
+*.bdf
+*.edf
+*.cnt
+*.set
+*.fdt
+*.pkl
+*.mat
+*.log
+
+# 临时测试目录
+tmp/
+temp/

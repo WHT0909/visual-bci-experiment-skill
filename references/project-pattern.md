@@ -36,22 +36,29 @@ EEG source
 
 Keep offline training as a separate command so data collection, training, and online operation are not tangled.
 
+## Dialogue Gate
+
+The first assistant response after invoking this skill must be a parameter-confirmation dialogue. Ask about the visual interface, stimulus count/layout, timing, display, amplifier/acquisition, trigger protocol, decoder, and online communication. Then wait for the user's answers.
+
+If the user provides a Python/config file, treat it as a draft only: summarize the values back to the user and explicitly ask them to confirm or correct the parameters before implementation. Never treat a file as permission to skip the confirmation dialogue.
+
 ## Pre-design Intake
 
-Before writing the formal program, collect enough parameters to make the generated project runnable and faithful to the intended experiment. The user may answer in conversation or provide a config folder/file. If an existing project has a `configs/` folder, inspect it first and ask only for missing or ambiguous values.
+Before writing the formal program, collect enough parameters through conversation to make the generated project runnable and faithful to the intended experiment. A parameter file may accelerate collection, but it does not replace the confirmation dialogue. If the user is modifying an existing project, inspect its current `configs/` folder first, summarize what was found, and ask only for missing or ambiguous values.
 
 Minimum questions:
 
 1. What paradigm should be built: SSVEP/P300/hybrid, offline/online/both, pure full-class decoding or reused-code candidate decoding?
-2. What is the visual layout: checkerboard, grid, keyboard, ring, or custom; how many stimulus blocks; what are the command labels and positions?
-3. What timing is required: display/preparation, cue/index, rest, stimulus/flicker, feedback, repetitions, block count, and trial sequence?
-4. What display hardware is used: resolution, physical width, viewing distance, screen id, fullscreen mode, refresh rate, and design coordinate size?
-5. What acquisition hardware is used: amplifier model, trigger device/port, sampling rate, channel count, channel names/order, marker channel convention, and online data source protocol?
-6. What decoder should be used: FBTRCA, FBTDCA, FBCCA, CCA/TRCA/TDCA variants, deep learning, or another user-provided algorithm; what channels, filterbank, harmonics, and epoch interval?
-7. What online communication is needed: TCP address, feedback LSL id, candidate LSL id, timeouts, keyboard-input owner, and mock-test behavior?
-8. Are optional modules involved: extra sensors, custom candidate generation, custom output control, nonstandard amplifier protocol, or other region-selection source?
+2. What should the main stimulus interface look like: checkerboard, grid, keyboard, ring, or custom; how many stimulus blocks; command labels; command positions or layout rule; stimulus block size; colors; text; feedback display area; and whether there is only one mounted paradigm or a multi-mode menu?
+3. How should frequency, phase, and optional spatial encoding be assigned: frequency range and step, phase range and step, code reuse mapping, target numbering, cue behavior, and paper-derived versus customized parameters?
+4. What timing is required: display/preparation, cue/index, rest, stimulus/flicker, feedback, repetitions, block count, and trial sequence?
+5. What display hardware is used: resolution, physical width, viewing distance, screen id, fullscreen mode, refresh rate, and design coordinate size?
+6. What acquisition hardware is used: amplifier model, trigger device/port, sampling rate, channel count, channel names/order, marker channel convention, and online data source protocol?
+7. What decoder should be used: FBTRCA, FBTDCA, FBCCA, CCA/TRCA/TDCA variants, deep learning, or another user-provided algorithm; what channels, filterbank, harmonics, and epoch interval?
+8. What online communication is needed: TCP address, feedback LSL id, candidate LSL id, timeouts, keyboard-input owner, and mock-test behavior?
+9. Are optional modules involved: extra sensors, custom candidate generation, custom output control, nonstandard amplifier protocol, or other region-selection source?
 
-Use conservative TODO placeholders only for non-critical values. For hardware packet format, trigger protocol, channel order, and decoder algorithm choice, ask the user instead of inventing details.
+Use conservative TODO placeholders only for non-critical values. For hardware packet format, trigger protocol, channel order, and decoder algorithm choice, ask the user instead of inventing details. When several related values are unknown, ask concise grouped questions in chat and summarize the confirmed design before implementing.
 
 ## Reference Priority
 

@@ -11,6 +11,14 @@ TRAIN_RUNS = [1]
 
 
 def build_train_runs_tag(train_runs):
+    """生成训练 run 的文件名标记。
+
+    Args:
+        train_runs (Sequence[int]): 训练所用的 run 编号。
+
+    Returns:
+        str: 例如 ``runs_1-2`` 的字符串。
+    """
     return "runs_" + "-".join(str(run) for run in train_runs)
 
 

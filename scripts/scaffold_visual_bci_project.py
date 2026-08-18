@@ -1,10 +1,5 @@
 #!/usr/bin/env python
-"""Scaffold a MetaBCI-style visual BCI SSVEP project.
-
-The generated project is intentionally compact. It gives Codex or a developer
-the expected file organization, entry points, config split, and TODO anchors.
-It does not copy code from any external example project.
-"""
+"""生成 MetaBCI 风格视觉 BCI 项目骨架。"""
 
 from __future__ import annotations
 
@@ -14,15 +9,30 @@ from textwrap import dedent
 
 
 def write(path: Path, text: str) -> None:
+    """写入文本文件。
+
+    Args:
+        path (Path): 目标文件路径。
+        text (str): 要写入的文本。
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(dedent(text).lstrip(), encoding="utf-8")
 
 
 def touch_package(path: Path) -> None:
-    write(path / "__init__.py", '"""Package marker."""\n')
+    """创建一个最小 Python 包目录。"""
+    write(path / "__init__.py", '"""包标记文件。"""\n')
 
 
 def scaffold(output: Path, name: str, commands: int, codes: int) -> None:
+    """生成视觉 BCI 项目骨架。
+
+    Args:
+        output (Path): 输出目录。
+        name (str): 项目名称。
+        commands (int): 指令数量。
+        codes (int): 复用编码数量。
+    """
     output.mkdir(parents=True, exist_ok=True)
     for dirname in ["configs", "offline_decoder", "online_decoder", "utils", "scripts", "data", "models", "run_log"]:
         (output / dirname).mkdir(exist_ok=True)
@@ -31,23 +41,25 @@ def scaffold(output: Path, name: str, commands: int, codes: int) -> None:
 
     write(
         output / "README.md",
-        f"""
+        f'''
         # {name}
 
-        MetaBCI-based visual BCI SSVEP project scaffold.
+        这是一个基于 MetaBCI 的视觉型 SSVEP 项目骨架。
 
-        1. Ensure `MetaBCI/` exists in this project root:
+        该骨架用于在和用户确认过界面、时序、显示器、放大器、trigger 和解码参数之后再落地实现。
+
+        1. 确认当前项目根目录下存在 `MetaBCI/`：
            `git clone https://github.com/TBC-TJU/MetaBCI.git MetaBCI`
-        2. Fill TODOs in `configs/`.
-        3. Run stimulus: `python .\\stim_showcase.py`
-        4. Train offline models: `python -m offline_decoder`
-        5. Run online decoder: `python -m online_decoder`
-        """,
+        2. 根据已确认的对话结果更新 `configs/`。
+        3. 运行刺激端：`python .\\stim_showcase.py`
+        4. 训练离线模型：`python -m offline_decoder`
+        5. 运行在线解码：`python -m online_decoder`
+        ''',
     )
 
     write(
         output / "configs" / "stim_config.py",
-        f"""
+        f'''
         import numpy as np
 
         N_COMMANDS = {commands}
@@ -97,22 +109,22 @@ def scaffold(output: Path, name: str, commands: int, codes: int) -> None:
         MAX_CANDIDATES = min(9, N_COMMANDS)
         CANDIDATE_HALF_WIDTH = 160.0
         CANDIDATE_HALF_HEIGHT = 150.0
-        """,
+        ''',
     )
 
     write(
         output / "configs" / "layout_config.py",
-        """
+        '''
         from configs.stim_config import BASE_STIM_POS, CODE_INDEX, COMMANDS
 
         COMMAND_POS = BASE_STIM_POS
         COMMAND_TO_ID = {command: index for index, command in enumerate(COMMANDS)}
-        """,
+        ''',
     )
 
     write(
         output / "configs" / "offline_decoder_config.py",
-        """
+        '''
         from pathlib import Path
 
         OFFLINE_PARADIGM = "candidate_codes"
@@ -135,12 +147,12 @@ def scaffold(output: Path, name: str, commands: int, codes: int) -> None:
         FILTERBANK_WP = [[8, 88], [16, 88], [24, 88], [32, 88], [40, 88]]
         FILTERBANK_WS = [[6, 90], [14, 90], [22, 90], [30, 90], [38, 90]]
         RUN_CROSS_VALIDATION = True
-        """,
+        ''',
     )
 
     write(
         output / "configs" / "online_decoder_config.py",
-        """
+        '''
         ONLINE_PARADIGM = "candidate_codes"
         MOCK_DECODE = True
         ONLINE_ALGORITHM = "FBTRCA"
@@ -163,12 +175,12 @@ def scaffold(output: Path, name: str, commands: int, codes: int) -> None:
         PAUSE_OUTPUT_AT_START = True
         WORKER_NAME = "online_feedback_worker"
         WORKER_TIMEOUT = 5e-2
-        """,
+        ''',
     )
 
     write(
         output / "stim_showcase.py",
-        """
+        '''
         from pathlib import Path
         import sys
 
@@ -184,30 +196,37 @@ def scaffold(output: Path, name: str, commands: int, codes: int) -> None:
 
 
         def main():
-            # TODO: create PsychoPy monitor, MetaBCI Experiment, SSVEP objects,
-            # offline/online paradigm callables, and register menu entries.
-            raise NotImplementedError("Fill stimulus paradigms using the skill reference.")
+            # TODO: 根据已经和用户确认的界面与编码方案，创建 PsychoPy 窗口、
+            # MetaBCI Experiment、SSVEP 对象，并注册多个范式入口。
+            raise NotImplementedError("请先补全刺激范式。")
 
 
         if __name__ == "__main__":
             main()
-        """,
+        ''',
     )
 
-    write(output / "offline_decoder" / "__main__.py", """
+    write(
+        output / "offline_decoder" / "__main__.py",
+        '''
         from configs.offline_decoder_config import OFFLINE_PARADIGM, RUN_CROSS_VALIDATION
         from offline_decoder.paradigms import load_paradigm_config
         from offline_decoder.runner import run_offline_decoding
+
 
         def main():
             config = load_paradigm_config(OFFLINE_PARADIGM)
             run_offline_decoding(config, run_cross_validation=RUN_CROSS_VALIDATION)
 
+
         if __name__ == "__main__":
             main()
-        """)
+        ''',
+    )
 
-    write(output / "offline_decoder" / "paradigms.py", """
+    write(
+        output / "offline_decoder" / "paradigms.py",
+        '''
         from dataclasses import dataclass
         from pathlib import Path
 
@@ -255,28 +274,39 @@ def scaffold(output: Path, name: str, commands: int, codes: int) -> None:
                 code_phases=np.asarray(BASE_CODE_PHASES, dtype=float),
                 metadata={"commands": COMMANDS, "code_index": CODE_INDEX},
             )
-        """)
+        ''',
+    )
 
-    write(output / "offline_decoder" / "runner.py", """
+    write(
+        output / "offline_decoder" / "runner.py",
+        '''
         def run_offline_decoding(config, run_cross_validation=True):
-            # TODO: read BDF epochs with MNE, train MetaBCI FBTRCA/FBTDCA/FBCCA,
-            # cross-validate, and save payloads to config.model_dir.
-            raise NotImplementedError("Implement offline decoder runner.")
-        """)
+            # TODO: 使用 MNE 读取 BDF 分段，训练 MetaBCI 中已确认的解码算法，
+            # 完成交叉验证，并把模型保存到 config.model_dir。
+            raise NotImplementedError("请先实现离线解码器。")
+        ''',
+    )
 
-    write(output / "online_decoder" / "__main__.py", """
+    write(
+        output / "online_decoder" / "__main__.py",
+        '''
         from configs.online_decoder_config import ONLINE_PARADIGM
         from online_decoder.paradigms import load_online_config
         from online_decoder.runner import run_online_decoding
 
+
         def main():
             run_online_decoding(load_online_config(ONLINE_PARADIGM))
 
+
         if __name__ == "__main__":
             main()
-        """)
+        ''',
+    )
 
-    write(output / "online_decoder" / "paradigms.py", """
+    write(
+        output / "online_decoder" / "paradigms.py",
+        '''
         from dataclasses import dataclass
         from pathlib import Path
 
@@ -314,19 +344,37 @@ def scaffold(output: Path, name: str, commands: int, codes: int) -> None:
                 candidate_lsl_source_id=cfg.CANDIDATE_LSL_SOURCE_ID,
                 candidate_stream_timeout=cfg.CANDIDATE_STREAM_TIMEOUT,
             )
-        """)
+        ''',
+    )
 
-    write(output / "online_decoder" / "runner.py", """
+    write(
+        output / "online_decoder" / "runner.py",
+        '''
         def run_online_decoding(config):
-            # TODO: implement BaseAmplifier TCP wrapper, ProcessWorker,
-            # Marker-based epoching, candidate LSL inlet, and feedback LSL outlet.
-            raise NotImplementedError("Implement online decoder runner.")
-        """)
+            # TODO: 实现已确认的放大器/TCP 封装、ProcessWorker、
+            # 基于 Marker 的分段、候选集 LSL 输入和反馈 LSL 输出。
+            raise NotImplementedError("请先实现在线解码器。")
+        ''',
+    )
 
-    write(output / "utils" / "candidate_utils.py", """
+    write(
+        output / "utils" / "candidate_utils.py",
+        '''
         import numpy as np
 
+
         def get_candidate_ids_by_point(point, command_positions, half_width, half_height):
+            """根据点位获取候选指令编号。
+
+            Args:
+                point (array-like): 当前点位坐标。
+                command_positions (array-like): 指令中心坐标数组。
+                half_width (float): 候选矩形横向半宽。
+                half_height (float): 候选矩形纵向半高。
+
+            Returns:
+                list[int]: 候选指令编号列表，编号从 1 开始。
+            """
             point = np.asarray(point, dtype=float)
             positions = np.asarray(command_positions, dtype=float)
             inside = (
@@ -334,10 +382,16 @@ def scaffold(output: Path, name: str, commands: int, codes: int) -> None:
                 & (np.abs(positions[:, 1] - point[1]) <= half_height)
             )
             return [int(index + 1) for index in np.flatnonzero(inside)]
-        """)
+        ''',
+    )
 
 
 def parse_args() -> argparse.Namespace:
+    """解析命令行参数。
+
+    Returns:
+        argparse.Namespace: 解析后的参数对象。
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--name", default="visual_bci_project")
@@ -347,9 +401,10 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    """脚手架命令行入口。"""
     args = parse_args()
     scaffold(args.output, args.name, args.commands, args.codes)
-    print(f"Scaffold created at {args.output}")
+    print(f"已生成项目骨架：{args.output}")
 
 
 if __name__ == "__main__":

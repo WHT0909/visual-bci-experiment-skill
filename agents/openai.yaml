@@ -1,4 +1,4 @@
 interface:
   display_name: "Visual BCI Experiment Skill"
   short_description: "Scaffold MetaBCI visual BCI projects"
-  default_prompt: "Use $visual-bci-experiment-skill to design a MetaBCI-based SSVEP visual BCI project with stimulus, offline decoding, online closed-loop decoding, configs, and mock EEG testing."
+  default_prompt: "Use $visual-bci-experiment-skill to design a MetaBCI-based visual BCI project. First confirm the stimulus interface, timing, display, acquisition hardware, trigger protocol, decoder, and online communication parameters through dialogue; only after that design or write code."
